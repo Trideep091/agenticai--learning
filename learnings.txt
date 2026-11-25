@@ -1,0 +1,9 @@
+These would include the learnings of this module:
+
+We should not commit .env files to the Github repository. We should always keep the API key safe and secret. 
+.env file contains the api key which we can use in our program.
+
+There is a separate kind of file called .gitignore which contains the file names that are to be neglected by Github while making changes and preparing file for commit.
+
+So, we can include the name of .env file inside .gitignore file so that Github will ignore that and the secret information will not be leaked. 
+------------------------------------------------------------------------------
