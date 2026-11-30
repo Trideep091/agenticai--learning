@@ -1,0 +1,136 @@
+TOOl:
+a function or service that an agent calls to get information or perform an operation that generation from the agent can't reliably provide.
+The agent holds the authority to decides the tool that is needed, then it calls it, receives the result and then continues with the correct information.
+
+Six things that tools give to agent:
+current information: like weatherm news, prices
+private data: student records, company records
+exact computation: averages, additions and other calculations
+actions: send email, book a room, create ticket, 
+files and charts: prepare charts. can use matplotlib
+search: search different documents or webpages
+
+for all these purposes, agent generally needs the help of tools 
+it doesn't need help in cases like: explaining a concept/ rewrite texts and brainstorming names of anything related to this domain
+------------------------------------------------------------------------
+suppose an agent is given a request: plot monthly sales and calculate the average:
+
+there are several tools that agent can choose. following is the workflow that an agent generally follows:
+database tool->sales tool->calculator tool(for average calculation)->chart tool(there can be reflection rounds here)->final chart+average
+------------------------------------------------------------------------
+following are the metrics that agent chooses to pick a appropriate tool:
+tool description- overview about what to do or perform
+required capability- this talks about what the request actually needs: data,math, a picture or anything
+available inputs: in the same chat, whether the agent already have the arguments 
+the users request: hugely depends on words like: plot/status/average
+dependecies: some tools need other tools for result 
+------------------------------------------------------------------------
+a tool definition is not the tool. 
+
+{"name": "calculate_average",
+"description": "Average of numbers",           <-this is what the model reads
+"parameters": {...}} 
+
+def calculate_average(numbers):
+    return sum(numbers) / len(numbers)          <- what actually runs
+
+The parts of a tool definition:
+    tool: calculate_average
+    Description: doing average of numbers
+    input(parameter): array of number(required)
+    output:the average value
+------------------------------------------------------------------------
+The structure of definition of tools for Open AI and Anthropic are different is certain points:
+
+1. Wrapper
+
+Open AI use the nested structure where "type": "function" tells Open AI that this is a fucntion tool:
+
+    {
+        "type": "function",
+        "function": {
+            "name": "get_weather",
+            "description": "Get current weather",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "city": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+
+Anthropic uses the flatter structure where no additional "function" wrapper appears:
+    {
+        "name": "get_weather",
+        "description": "Get current weather",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "city": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+
+2. Input keys
+In case of Open AI, it accpets the input key in form of parameter while in case of Anthropic, it accepts input_schema
+
+    Open AI:
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "city": {
+                "type": "string"
+            }
+        }
+    }
+
+    Anthropic:
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "city": {
+                "type": "string"
+            }
+        }
+    }
+3. Schema inside
+Both of them uses same expected input structure.
+------------------------------------------------------------------------
+
+CHART TOOL SEVERAL PARAMETERS AND AN ENUM
+
+{
+    "name": "create_chart",  #name of the tool that agent can use
+    "description": "Draw a chart and save it as a PNG file.",       #a proper description of what the tool does
+    "parameters": {
+        "type": "object",       # this shows that the input parameter will be taken in key value pairs
+        "properties": {     
+            "chart_type": {"type": "string", "enum": ["bar", "line", "scatter"]},
+
+            #chart_type explains what type of chart should be taken/ "type": "string" shows the input must be in text format/"enum": ["bar", "line", "scatter"] -> this shows what the tool can provide
+            # enum is used when you want to restrict an input to specific permitted choices. Here, the tool can't provide pie chart. It can provide bar or line or scatter.
+
+
+            "title": {"type": "string", "description": "Chart title"},
+            #the input type of title should be string and description explain what the title is about-- title of the chart
+
+            "labels": {"type": "array", "items": {"type": "string"}},
+            # this shows that the input for label should be of list type. the elements in the list should be of string type.
+
+            "values": {"type": "array", "items": {"type": "number"}},
+            # this shows that the input for "values" should be of list type. the elements in the list should be of number type.
+
+            "y_label": {"type": "string", "description": "Y-axis label with units"}
+            # to show in the y axis 
+
+        },
+        "required": ["chart_type", "title", "labels", "values"]
+        #required fields
+
+    }
+}
