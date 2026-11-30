@@ -1,0 +1,41 @@
+Why the first output can fall short?
+wrong numbers or facts/only one simple stats shown/hard to read and follow/no proper titles, labels or units/
+-------------------------------------------------------------------
+In simple language, Reflection means checking and improving the output.
+It is a structured way through which the agent evaluates an output against criteria and uses it results to improver further output.
+Instead of returning the first result, it improves before ever user sees it.
+-------------------------------------------------------------------
+There are three roles in each reflection loop: GENERATE/CRITQUE/REVISE
+The same model can play the three different roles. 
+-------------------------------------------------------------------
+A Good Chart:
+-the right variables on each axis (may be in cases of bar graph)
+-proper labels
+-scale:honest, the bar starts at zero.
+-accuracy should ne maintained according to the real data
+-answers the users actual question
+-------------------------------------------------------------------
+Reflection is not free. More reflection means potentially better result for which we have to call more models. More token to be used which in turn becomes costly. Delay in response may happen too. More complexities to build and debug the actual need. 
+-------------------------------------------------------------------
+Relfection gurrantees a correct answer - a proper myth
+
+The critique may be wrong. It may miss problem or at times it can generate new problems too.
+During Reevision process, it can fix one problem while introducing another one.
+Reflection may improve the odds but still in person verification is neccessary.
+There are things that cannot be fixed by reflection: wrong data in datasheet, a criterion that nobody wrote,a critic that is confidently wrong.
+-------------------------------------------------------------------
+Is more reflection better - a proper myth
+
+Once the criteria is met, extra rounds rarely add value. 
+It only costs extra money for multiple rounds. Sometimes, it can drift from the request due to multiple rounds of reflection.
+-------------------------------------------------------------------
+External Feedback: a quality signal that comes from outside the model that has prepared the output: a person,another model, a tool, or a test.
+There are multiple sources for external feedback:
+user feedback: the user simply gives prompt and tell to change something. 
+rule-based checks: our critique function(critque() and genration() are two different functions so they are external)
+another model: reviews the work and suggest betterment
+tool-based: a chart tool can report that the certain heights of the bar graph is not correct
+data-based check:
+-------------------------------------------------------------------
+
+
