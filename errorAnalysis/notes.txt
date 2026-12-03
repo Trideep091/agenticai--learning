@@ -32,3 +32,16 @@ criterion - one quality we check for example factual correctness,completeness
 evaluation rubrics - scores and the criterion
 evaluation suite - rubrics + testcases + running both of them
 evaluation result - scores and the output like Pass/Fail.
+-----------------------------------------------------
+Error Analysis:
+Reading the failed outputs and catagorizing the ouputs with similar pattern.
+It would be wrong to say that each of the failed testcases denotes separate problems.
+
+The most frequest error will not be resolved at first. The priority is alwyas decided by the frequency and impact. 
+-----------------------------------------------------
+Two types of evaluation can take place: Overall and component-level 
+
+In the case of Overall evaluation, the evaluation takes place once the output is generated while in case of component-level evaluatio, each of the workflow components goes under evaluation step by step. -----------------------------------------------------
+If the final output is wrong, then the final step is not what to to be blamed always. 
+
+A wrong answer can be given by a prior step in the workflow which ha caused the wrong output. 
