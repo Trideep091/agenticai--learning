@@ -1,0 +1,34 @@
+Evaluation(eval)
+A planned check of the agent's output with the user's requirements, using inputs whose behaviour we already know.
+-----------------------------------------------------
+The agent produced an output that doesn't mean it has completed the task. the ouptut can be wrong, incomplete, and may have ignored an instruction.
+
+-----------------------------------------------------
+evaluation dataset: the pre-defined collection of testcases, expected outcomes and the actual ouputs. 
+
+Whenever a user posts a prompt or query to the agent, it analyses the input and then gives the output. Now, whether the ouput matches with the actual one is decided by evaluation.
+-----------------------------------------------------
+evaluation rubrics:
+a scoring guide written in advance for each criterion.
+0 -> wrong
+1 -> partially correct 
+2 -> fully correct 
+criterion: correctness/relevance/completeness/instruction following/tool usage
+Total score of 8>=10 with no particular criterion scored 0 is considered GOOD.  
+
+
+
+For example: a user prompts: How long do I have to request a refund. 
+Policy criteria: within 15 days of delivery.
+agent's output: within 30 days of deleivery.
+
+According to all the criterions, we have following scores:
+correctness-0/relevance-2/completeness-2/instruction following-2/tools-2
+That makes up to 8/10 with correctness is scored as 0. Thus, this is fail.
+-----------------------------------------------------
+Terms that are part of Evaluation:
+Test cases - input from user + expected behaviour
+criterion - one quality we check for example factual correctness,completeness
+evaluation rubrics - scores and the criterion
+evaluation suite - rubrics + testcases + running both of them
+evaluation result - scores and the output like Pass/Fail.
