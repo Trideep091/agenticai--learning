@@ -17,3 +17,23 @@ Steps to diagnose a failing workflow and fix it in order:
 read eval results -> find patter of errors -> inspects outputs(what went wrong) ->focus of first failing step/ then finding root cause and its evidence -> propose a targeted fix -> plan for re-evaluation
 
 Re-evaluation is equally important.
+----------------------------------------------------------------------------------------------------------
+Latency Cost:
+
+It is the time or how long it took from user's request to agent's final response. 
+
+Each of the model takes time. Latency cost refers to the total time each module takes.
+
+Input tokens: everything that we provide to the model: instructions, prompt, context, data and other.
+Output Tokens: everything that model send us back: summary and output
+
+Long prompts increases the input token cost and long answers raise output toekn cost. 
+
+Every model call doesn't cost the same. Cost depends on the model used and each call's tokens. 
+Tools call are not always free. A local tool call may be free but when we will use external API key it will cost money which can be added to the total cost. 
+
+Different models has different quality scores, latency cost and token costs. 
+The model with minimum acceptable quality with fastest latency and lowest token costs must be choosen.
+
+Shortening every prompt doesn't improves the agent always. The reality is that a prompt with no repeatition of words and there is relevant context. Just make sure never compromise the correct information that is needed.
+----------------------------------------------------------------------------------------------------------
