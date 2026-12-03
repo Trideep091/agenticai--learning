@@ -1,0 +1,19 @@
+Debugging doesn't mean changing random parts untill it looks right. 
+A fix that deals with the cause that the evidence points to and leaves all other components as usual is what can be referred to as Debugging. 
+
+Identifying the problem is not enough. 
+The identified fix should be remending the identified cause. 
+Let's take examples:
+Identified problem                      prossible fix
+agent misunderstood request             improve input prompt and instructions
+wrong tools selection                   improve tools definition and descriptions 
+calculation error                       improve the logics of the error
+missing information                     improve the required input
+incomplete final response               improve your requirements, what you want from agent. 
+----------------------------------------------------------------------------------------------------------
+Fixing one failure doesn't mean that the agent is correct now. a coorect fix can intoduce other multiple failures. Thus, Re-evaluate every time.
+----------------------------------------------------------------------------------------------------------
+Steps to diagnose a failing workflow and fix it in order:
+read eval results -> find patter of errors -> inspects outputs(what went wrong) ->focus of first failing step/ then finding root cause and its evidence -> propose a targeted fix -> plan for re-evaluation
+
+Re-evaluation is equally important.
