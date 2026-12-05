@@ -134,3 +134,6 @@ CHART TOOL SEVERAL PARAMETERS AND AN ENUM
 
     }
 }
+
+------------------------------------------------------------------------
+required should always come just before the closure of paramaters bracket.
